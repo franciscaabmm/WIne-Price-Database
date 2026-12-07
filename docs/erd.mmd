@@ -1,0 +1,69 @@
+erDiagram
+    MARCAS ||--o{ PRODUTOS : tem
+    PRODUTOS ||--o{ PRECOS : tem
+    PRODUTOS ||--o{ AVALIACOES : recebe
+    PRODUTOS ||--o{ MAPEAMENTO_NOMES : variantes
+    FONTES ||--o{ PRECOS : reporta
+    FONTES ||--o{ AVALIACOES : publica
+    AVALIACOES ||--o{ SENTIMENTO_TOPICOS : gera
+    TAXAS_CAMBIO ||--o{ PRECOS : converte
+
+    MARCAS {
+        int id PK
+        string nome UK
+        string pais_origem
+    }
+    FONTES {
+        int id PK
+        string nome UK
+        string tipo
+        string url_base
+        string pais
+    }
+    PRODUTOS {
+        int id PK
+        int marca_id FK
+        string nome_canonico
+        string tipo_vinho
+        string regiao
+        string colecao
+        string quinta_origem
+        int ano_colheita
+    }
+    PRECOS {
+        int id PK
+        int produto_id FK
+        int fonte_id FK
+        int taxa_cambio_id FK
+        decimal preco
+        string moeda
+        string formato
+        date data_recolha
+    }
+    MAPEAMENTO_NOMES {
+        int id PK
+        int produto_id FK
+        string nome_variante UK
+        string fonte_origem
+    }
+    TAXAS_CAMBIO {
+        int id PK
+        string moeda_origem
+        string moeda_destino
+        decimal taxa
+        date data_referencia
+    }
+    AVALIACOES {
+        int id PK
+        int produto_id FK
+        int fonte_id FK
+        text texto
+        decimal pontuacao_original
+        date data
+    }
+    SENTIMENTO_TOPICOS {
+        int id PK
+        int avaliacao_id FK
+        string topico
+        decimal score_sentimento
+    }
